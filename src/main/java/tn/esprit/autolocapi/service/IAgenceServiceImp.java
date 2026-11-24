@@ -3,7 +3,9 @@ package tn.esprit.autolocapi.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocapi.domain.Agence;
+import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.repository.AgenceRepository;
+import tn.esprit.autolocapi.repository.VehiculeRepository;
 
 import java.util.List;
 
@@ -12,6 +14,7 @@ import java.util.List;
 public class IAgenceServiceImp implements IAgenceService {
 
     private final AgenceRepository agenceRepository;
+    private final VehiculeRepository vehiculeRepository;
 
     @Override
     public Agence ajouterAgence(Agence agence) {
@@ -36,5 +39,15 @@ public class IAgenceServiceImp implements IAgenceService {
     @Override
     public void supprimerAgence(Long id) {
         agenceRepository.deleteById(id);
+    }
+
+    @Override
+    public Agence ajouterAgenceEtAffecterVehicules(Agence agence) {
+        Agence a = agenceRepository.save(agence);
+        for (Vehicule v : agence.getVehicules()) {
+            v.setAgence(a);
+            vehiculeRepository.save(v);
+        }
+        return a;
     }
 }

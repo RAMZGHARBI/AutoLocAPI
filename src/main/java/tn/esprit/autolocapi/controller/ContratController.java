@@ -1,5 +1,7 @@
 package tn.esprit.autolocapi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -11,10 +13,11 @@ import java.util.List;
 @RestController
 @AllArgsConstructor
 @RequestMapping("/contrats")
+@Tag(name="gestion de contrats", description = " crud ")
 public class ContratController {
 
     private final IContratService contratService;
-
+    @Operation(summary = "ajouter un contrat")
     @PostMapping("/ajouterContrat")
     public Contrat ajouterContrat(@Valid @RequestBody Contrat contrat) {
         return contratService.ajouterContrat(contrat);

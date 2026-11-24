@@ -11,5 +11,7 @@ public interface IVehiculeService {
     public Vehicule getVehiculeById(Long id);
     public List<Vehicule> getAllVehicule();
     public void supprimerVehicule(Long id);
+    Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
+    Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
 
 }

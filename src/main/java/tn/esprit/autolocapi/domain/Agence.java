@@ -1,6 +1,7 @@
 package tn.esprit.autolocapi.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -52,7 +53,7 @@ public class Agence {
     @Column(nullable = false)
     String telephone;
 
-    @JsonIgnore
+    @JsonManagedReference
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     List<Vehicule> vehicules;
 

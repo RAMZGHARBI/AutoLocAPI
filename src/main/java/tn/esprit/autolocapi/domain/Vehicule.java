@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -51,9 +52,9 @@ public class Vehicule {
     @Column(nullable = false)
     StatutVehicule statut;
 
-    @JsonIgnoreProperties(value = {"vehicules", "employes", "hibernateLazyInitializer", "handler"}, allowSetters = true)
+    @JsonBackReference
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_agence", nullable = false)
+    @JoinColumn(name = "id_agence")
     Agence agence;
 
     @JsonIgnoreProperties(value = "vehicules", allowSetters = true)

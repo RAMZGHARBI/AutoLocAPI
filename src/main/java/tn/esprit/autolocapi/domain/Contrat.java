@@ -48,7 +48,7 @@ public class Contrat {
     boolean valide;
 
     @OneToOne
-    @JoinColumn(name = "id_reservation", nullable = false, unique = true)
+    @JoinColumn(name = "id_reservation", unique = true)
     Reservation reservation;
 
     @JsonIgnore
