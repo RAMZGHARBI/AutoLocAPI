@@ -39,4 +39,9 @@ public class ClientController {
     public void supprimerClientById(@PathVariable Long id) {
         clientService.supprimerClient(id);
     }
+
+    @GetMapping("/countReservationsByClient")
+    public List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
+    }
 }

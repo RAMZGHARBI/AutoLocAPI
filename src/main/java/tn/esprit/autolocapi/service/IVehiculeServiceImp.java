@@ -101,4 +101,9 @@ public class IVehiculeServiceImp implements IVehiculeService {
         return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
     }
 
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
 }

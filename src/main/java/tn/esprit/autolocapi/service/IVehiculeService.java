@@ -27,5 +27,6 @@ public interface IVehiculeService {
     List<Vehicule> getVehiculesByMarqueEtStatut(String marque, StatutVehicule statut);
     List<Vehicule> getVehiculesByCategorieOuCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2);
     List<Vehicule> getVehiculesByMarqueEtTarifInferieur(String marque, BigDecimal tarif);
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 
 }

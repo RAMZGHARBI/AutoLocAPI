@@ -52,4 +52,9 @@ public class AgenceController {
     public List<Agence> getAgencesByNomSeTerminantPar(@PathVariable String chaine) {
         return agenceService.getAgencesByNomSeTerminantPar(chaine);
     }
+
+    @GetMapping("/countVehiculesByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
+    }
 }

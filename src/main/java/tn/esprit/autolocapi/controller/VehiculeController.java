@@ -92,4 +92,9 @@ public class VehiculeController {
     public List<Vehicule> getVehiculesByMarqueEtTarifInferieur(@PathVariable String marque, @PathVariable BigDecimal tarif) {
         return vehiculeService.getVehiculesByMarqueEtTarifInferieur(marque, tarif);
     }
+
+    @GetMapping("/getVehiculesByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
 }

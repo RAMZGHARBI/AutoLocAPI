@@ -14,5 +14,6 @@ public interface IReservationService {
     public void supprimerReservation(Long id);
     List<Reservation> getReservationsDebutApres(LocalDate date);
     List<Reservation> getReservationsFinAvant(LocalDate date);
+    List<Reservation> getReservationsByClient(Long idClient);
 
 }

@@ -11,5 +11,6 @@ public interface IClientService {
     public Client getClientById(Long id);
     public List<Client> getAllClient();
     public void supprimerClient(Long id);
+    List<Object[]> countReservationsByClient();
 
 }

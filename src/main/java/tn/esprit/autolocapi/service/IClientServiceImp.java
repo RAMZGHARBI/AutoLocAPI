@@ -37,4 +37,9 @@ public class IClientServiceImp implements IClientService {
     public void supprimerClient(Long id) {
         clientRepository.deleteById(id);
     }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }
 }

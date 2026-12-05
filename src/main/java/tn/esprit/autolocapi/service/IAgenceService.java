@@ -14,6 +14,7 @@ public interface IAgenceService {
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
     List<Agence> getAgencesByVille(String ville);
     List<Agence> getAgencesByNomSeTerminantPar(String chaine);
+    List<Object[]> countVehiculesByAgence();
     
 
 }

@@ -1,6 +1,8 @@
 package tn.esprit.autolocapi.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import tn.esprit.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autolocapi.domain.StatutVehicule;
 import tn.esprit.autolocapi.domain.Vehicule;
@@ -20,4 +22,6 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
     List<Vehicule> findByCategorieOrCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2);
     List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

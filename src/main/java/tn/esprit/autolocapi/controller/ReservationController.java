@@ -51,4 +51,9 @@ public class ReservationController {
     public List<Reservation> getReservationsFinAvant(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationService.getReservationsFinAvant(date);
     }
+
+    @GetMapping("/getReservationsByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
 }
