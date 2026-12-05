@@ -2,10 +2,12 @@ package tn.esprit.autolocapi.controller;
 
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Maintenance;
 import tn.esprit.autolocapi.service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -38,5 +40,10 @@ public class MaintenanceController {
     @DeleteMapping("/deleteMaintenanceById/{id}")
     public void supprimerMaintenanceById(@PathVariable Long id) {
         maintenanceService.supprimerMaintenance(id);
+    }
+
+    @GetMapping("/getMaintenancesFinEntre/{dateDebut}/{dateFin}")
+    public List<Maintenance> getMaintenancesFinEntre(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut, @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return maintenanceService.getMaintenancesFinEntre(dateDebut, dateFin);
     }
 }
