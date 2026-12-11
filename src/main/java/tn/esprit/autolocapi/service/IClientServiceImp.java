@@ -3,13 +3,18 @@ package tn.esprit.autolocapi.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocapi.domain.Client;
+import tn.esprit.autolocapi.dto.ClientRequestDto;
+import tn.esprit.autolocapi.dto.ClientResponseDto;
+import tn.esprit.autolocapi.mapper.ClientMapper;
 import tn.esprit.autolocapi.repository.ClientRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
 public class IClientServiceImp implements IClientService {
+    private final ClientMapper clientMapper;
 
     private final ClientRepository clientRepository;
 
@@ -41,5 +46,18 @@ public class IClientServiceImp implements IClientService {
     @Override
     public List<Object[]> countReservationsByClient() {
         return clientRepository.countReservationsByClient();
+    }
+    @Override
+    public ClientResponseDto ajouterClientDto(ClientRequestDto dto) {
+        Client client = clientMapper.toEntity(dto);
+        client.setDateInscription(LocalDate.now());
+        return clientMapper.toDto(clientRepository.save(client));
+    }
+
+    @Override
+    public ClientResponseDto getClientDtoById(Long id) {
+        Client client = clientRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Client non trouvé"));
+        return clientMapper.toDto(client);
     }
 }
